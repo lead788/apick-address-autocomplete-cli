@@ -1,0 +1,66 @@
+{
+  "id": "apick-address-autocomplete-cli",
+  "bin": "address-autocomplete-cli",
+  "title": "주소 자동완성 후보 추출",
+  "description": "입력한 주소 일부로 완성 후보와 우편번호·건물명을 뽑습니다. 주소 입력 UI 시험·보정에 씁니다.",
+  "usage": "<파일.txt|값...>",
+  "input": {
+    "type": "lines",
+    "normalize": "keyword"
+  },
+  "options": [
+    {
+      "name": "size",
+      "help": "후보 최대 개수",
+      "default": "5"
+    }
+  ],
+  "steps": [
+    {
+      "id": "main",
+      "endpoint": "/rest/geo_address_autocomplete",
+      "params": {
+        "query": "{input}",
+        "size": "{opt.size}"
+      }
+    }
+  ],
+  "columns": [
+    {
+      "name": "순위",
+      "path": [
+        "rank",
+        "index"
+      ]
+    },
+    {
+      "name": "도로명주소",
+      "path": [
+        "roadAddress"
+      ]
+    },
+    {
+      "name": "지번주소",
+      "path": [
+        "parcelAddress"
+      ]
+    },
+    {
+      "name": "건물명",
+      "path": [
+        "buildingName"
+      ]
+    },
+    {
+      "name": "우편번호",
+      "path": [
+        "zipcode"
+      ]
+    }
+  ],
+  "rows": {
+    "path": [
+      "items"
+    ]
+  }
+}

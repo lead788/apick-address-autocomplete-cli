@@ -1,0 +1,46 @@
+{
+  "sampleKind": "lines",
+  "sampleFile": "sample.txt",
+  "sampleValues": [
+    "테헤란로 152"
+  ],
+  "sampleOptions": {},
+  "mock": {
+    "/rest/geo_address_autocomplete": {
+      "query": "테헤란로 152",
+      "count": 1,
+      "items": [
+        {
+          "rank": 1,
+          "roadAddress": "서울특별시 강남구 테헤란로 152",
+          "parcelAddress": "서울특별시 강남구 역삼동 737",
+          "buildingName": "강남파이낸스센터",
+          "zipcode": "06236"
+        }
+      ],
+      "cost": 10
+    }
+  },
+  "expect": {
+    "건물명": "강남파이낸스센터",
+    "우편번호": "06236"
+  },
+  "expectedRows": [
+    {
+      "입력값": "테헤란로 152",
+      "순위": 1,
+      "도로명주소": "서울특별시 강남구 테헤란로 152",
+      "지번주소": "서울특별시 강남구 역삼동 737",
+      "건물명": "강남파이낸스센터",
+      "우편번호": "06236",
+      "처리상태": "완료"
+    }
+  ],
+  "expectedEndpoints": [
+    "/rest/geo_address_autocomplete"
+  ],
+  "expectedFirstParams": {
+    "query": "테헤란로 152",
+    "size": "5"
+  }
+}
